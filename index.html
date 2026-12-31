@@ -98,25 +98,67 @@ label{min-height:44px;cursor:pointer;font-weight:500;font-size:15px}
 <script>
 'use strict';
 const words={
-Leicht:{
-Tiere:'Hund,Katze,Elefant,Pferd,Pinguin,Löwe,Kuh,Hase,Giraffe,Affe,Fisch,Schwein',
-Essen:'Pizza,Banane,Schokolade,Apfel,Spaghetti,Brot,Glace,Käse,Pommes,Ei,Erdbeere,Hamburger',
-Orte:'Schule,Strand,Spital,Küche,Park,Supermarkt,Schwimmbad,Bauernhof,Spielplatz',
-Gegenstände:'Handy,Stuhl,Brille,Regenschirm,Uhr,Bett,Ball,Zahnbürste,Schlüssel,Fernseher,Velo,Auto',
-Berufe:'Lehrer,Arzt,Polizist,Koch,Pilot,Bäcker,Coiffeur,Pöstler'},
-Mittel:{
-Tiere:'Chamäleon,Flamingo,Igel,Krake,Faultier,Murmeltier,Papagei,Biber,Delfin,Skorpion,Steinbock',
-Essen:'Raclette,Sushi,Fondue,Croissant,Lasagne,Rösti,Popcorn,Avocado,Zuckerwatte,Birchermüesli',
-Orte:'Flughafen,Bibliothek,Zoo,Kino,Bahnhof,Campingplatz,Zahnarztpraxis,Casino,Museum,Skilift,Waschanlage',
-Gegenstände:'Taschenlampe,Kompass,Staubsauger,Rucksack,Mikrowelle,Hängematte,Trampolin,Feuerlöscher,Sackmesser,Kühlschrank',
-Berufe:'Astronaut,Zauberer,Gärtner,Feuerwehr,Tierarzt,Schiedsrichter,Detektiv,Bergführer',
-Freizeit:'Karaoke,Picknick,Skifahren,Bowling,Surfen,Schwingen,Escape Room,Zelten,Achterbahn,Minigolf'},
-Schwer:{
-Abstraktes:'Nostalgie,Gerechtigkeit,Bürokratie,Ironie,Schadenfreude,Kompromiss,Paradox,Fernweh,Lampenfieber,Aberglaube,Déjà-vu',
-Wissenschaft:'Schwerkraft,Echo,Fata Morgana,Algorithmus,Inflation,Photosynthese,Evolution,Schwarzes Loch,Placebo,Magnetismus',
-Gegenstände:'Sanduhr,Periskop,Metronom,Stethoskop,Kaleidoskop,Abakus,Sextant,Monokel,Bumerang,Lügendetektor',
-Orte:'Leuchtturm,Observatorium,Tresorraum,Gewächshaus,Kloster,Ölplattform,Bunker,Labyrinth,Gletscherspalte',
-Ereignisse:'Sonnenfinsternis,Lawine,Polarlicht,Mondlandung,Volksabstimmung,Stromausfall,Sternschnuppe,Tsunami,Erdbeben'}};
+  "Leicht": {
+    "Tiere": "Hund,Katze,Elefant,Pferd,Pinguin,Löwe,Kuh,Hase,Giraffe,Affe,Fisch,Schwein,Maus,Ratte,Esel,Zebra,Tiger,Bär,Kamel,Ente,Gans,Schaf,Ziege,Frosch,Schlange,Hai,Wal,Biene,Fliege,Käfer,Adler,Eule",
+    "Essen": "Pizza,Banane,Schokolade,Apfel,Spaghetti,Brot,Glace,Käse,Pommes,Ei,Erdbeere,Hamburger,Birne,Orange,Tomate,Gurke,Karotte,Kartoffel,Zwiebel,Salat,Traube,Kirsche,Melone,Zitrone,Pfirsich,Ananas,Nuss,Reis,Suppe,Kuchen,Keks,Bonbon,Honig",
+    "Orte": "Schule,Strand,Spital,Küche,Park,Supermarkt,Schwimmbad,Bauernhof,Spielplatz,Haus,Wohnung,Garten,Wald,Dorf,Stadt,Spielzimmer,Badezimmer,Schlafzimmer,Wohnzimmer,Balkon,Keller,Garage,Bushaltestelle,Bäckerei,Schuleingang,Restaurant,Hotel,Turnhalle,Parkplatz,Toilette,Kirche,Brücke,Turm",
+    "Gegenstände": "Handy,Stuhl,Brille,Regenschirm,Uhr,Bett,Ball,Zahnbürste,Schlüssel,Fernseher,Velo,Auto,Tisch,Sofa,Lampe,Kissen,Decke,Teppich,Spiegel,Tür,Fenster,Schrank,Messer,Gabel,Löffel,Teller,Tasse,Glas,Flasche,Topf,Pfanne,Schere,Hammer",
+    "Berufe": "Lehrer,Arzt,Polizist,Koch,Pilot,Bäcker,Coiffeur,Pöstler,Bauer,Maler,Sänger,Tänzer,Fahrer,Verkäufer,Handwerker,Musiker,Tierpfleger,Ritter,Pirat,Clown,Kellner,Hauswart,Zahnarzt,Fussballer,Schauspieler,Fischer,Metzger,Schriftsteller,Reinigungskraft,Bauarbeiter,Busfahrer,Schreiner,Kapitän",
+    "Sport": "Fussball,Tennis,Basketball,Schwimmen,Rennen,Springen,Tanzen,Turnen,Reiten,Boxen,Klettern,Tor,Torwart,Mannschaft,Trainer,Stadion,Medaille,Pokal,Sieger,Start,Ziel,Pfeife,Helm,Skier,Schlittschuhe,Schlitten,Schaukel,Rutsche,Seil,Hüpfen,Trikot",
+    "Natur": "Sonne,Mond,Stern,Himmel,Wolke,Regen,Schnee,Wind,Blitz,Donner,Regenbogen,Baum,Blatt,Blume,Gras,Stein,Sand,Erde,Wasser,Feuer,Luft,Berg,See,Meer,Fluss,Bach,Wiese,Tanne,Rose,Ast,Eis,Nebel",
+    "Körper": "Kopf,Nase,Auge,Ohr,Mund,Zahn,Zunge,Haar,Hals,Bauch,Rücken,Bein,Fuss,Hand,Finger,Arm,Knie,Schulter,Herz,Gesicht,Daumen,Zeh,Haut,Blut,Lippe,Stirn,Kinn,Wange,Ellbogen,Wimper",
+    "Kleidung": "Hose,Hemd,Kleid,Jacke,Mantel,Schuh,Socke,Hut,Mütze,Schal,Handschuh,Rock,Pullover,Gürtel,Stiefel,Sonnenbrille,Badehose,Pyjama,T-Shirt,Unterhose,Regenjacke,Gummistiefel,Sandale,Bikini,Kapuze,Knopf,Reissverschluss,Krawatte,Hausschuh,Regenhose",
+    "Verkehr": "Zug,Bus,Tram,Lastwagen,Schiff,Boot,Flugzeug,Rakete,Motorrad,Traktor,Taxi,Polizeiauto,Feuerwehrauto,Krankenwagen,Rollschuh,Dreirad,Kinderwagen,Bagger,Kran,Ampel,Rad,Lenkrad,Reifen,Motor,Tunnel,Autobahn,Benzin,Sitz,Gurt,Verkehrszeichen",
+    "Freizeit": "Verstecken,Fangen,Malen,Basteln,Singen,Lesen,Spielen,Baden,Kochen,Backen,Wandern,Party,Geburtstag,Geschenk,Ferien,Weihnachten,Ostern,Schneemann,Sandburg,Puppe,Teddy,Puzzle,Spielzeug,Drachen,Lego,Schaukelpferd,Murmel,Ballon,Seifenblase,Kartenspiel",
+    "Musik": "Lied,Trommel,Gitarre,Klavier,Flöte,Geige,Musik,Radio,Konzert,Bühne,Mikrofon,Kopfhörer,Glocke,Trompete,Band,Chor,Stimme,Tanz,Lautsprecher,Gesang,Applaus,Melodie,Takt",
+    "Schule": "Stift,Bleistift,Papier,Heft,Tafel,Kreide,Pause,Hausaufgaben,Lineal,Radiergummi,Klasse,Schultasche,Buchstabe,Zahl,Lehrerzimmer,Pausenplatz,Schulweg,Farbe,Pinsel,Leim,Prüfung,Note,Computer,Karte",
+    "Getränke": "Milch,Tee,Kaffee,Kakao,Limonade,Apfelsaft,Orangensaft,Sirup,Cola,Eistee,Mineralwasser,Milchshake,Trinkhalm,Becher,Wasserflasche",
+    "Gefühle": "Freude,Angst,Wut,Trauer,Liebe,Lachen,Weinen,Hunger,Durst,Müdigkeit,Glück,Spass,Langeweile,Schmerz,Überraschung,Kälte,Wärme",
+    "Länder": "Schweiz,Deutschland,Frankreich,Italien,Spanien,England,USA,China,Japan,Australien,Indien,Österreich,Brasilien,Kanada,Ägypten",
+    "Schweiz": "Alpen,Schoggi,Gipfeli,Znüni,Kuhglocke,Schweizerfahne,Zürich,Bern,Luzern,Genf,Basel,Matterhorn,Alphorn,Bergbahn,Postauto,Heidi",
+    "Filme": "Shrek,Titanic,Bambi,Pinocchio,Aladdin,Dumbo,Tarzan,Batman,Superman,Spider-Man,Barbie,Cinderella,Schneewittchen,Aschenputtel,Rapunzel",
+    "Marken": "Migros,Coop,Disney,Netflix,Nike,Adidas,Apple,Google,McDonald’s,Ikea,Playmobil,Nintendo,YouTube",
+    "Technik": "Tablet,Laptop,Kamera,Kabel,Bildschirm,Batterie,Strom,Lichtschalter,Steckdose,Roboter,Mauspad,Internet,Telefon,Fernbedienung,Drucker"
+  },
+  "Mittel": {
+    "Tiere": "Chamäleon,Flamingo,Igel,Krake,Faultier,Murmeltier,Papagei,Biber,Delfin,Skorpion,Steinbock,Erdmännchen,Waschbär,Nashorn,Seepferdchen,Qualle,Storch,Pfau,Känguru,Koala,Wiesel,Dachs,Luchs,Wildschwein,Walross,Robbe,Pelikan,Strauss,Kobra,Möwe",
+    "Essen": "Raclette,Sushi,Fondue,Croissant,Lasagne,Rösti,Popcorn,Avocado,Zuckerwatte,Birchermüesli,Risotto,Tiramisu,Guacamole,Burrito,Döner,Falafel,Gnocchi,Parmesan,Ravioli,Kürbis,Aubergine,Spargel,Artischocke,Granatapfel,Heidelbeere,Mango,Passionsfrucht,Kokosnuss,Mandarine,Spinat",
+    "Orte": "Flughafen,Bibliothek,Zoo,Kino,Bahnhof,Campingplatz,Zahnarztpraxis,Casino,Museum,Skilift,Waschanlage,Apotheke,Rathaus,Gericht,Gefängnis,Leichenhalle,Aquarium,Hafen,Tankstelle,Werkstatt,Fabrik,Theater,Oper,Einkaufszentrum,Eishalle,Kletterhalle,Sauna,Wellnesshotel,Jugendherberge,Planetarium",
+    "Gegenstände": "Taschenlampe,Kompass,Staubsauger,Rucksack,Mikrowelle,Hängematte,Trampolin,Feuerlöscher,Sackmesser,Kühlschrank,Wasserkocher,Toaster,Mixer,Waffeleisen,Geschirrspüler,Waschmaschine,Bügeleisen,Wäscheklammer,Schraubenzieher,Bohrmaschine,Zange,Säge,Massband,Kabelbinder,Klebeband,Vorhängeschloss,Lupe,Fernglas,Thermometer,Schlafsack",
+    "Berufe": "Astronaut,Zauberer,Gärtner,Feuerwehr,Tierarzt,Schiedsrichter,Detektiv,Bergführer,Architekt,Mechaniker,Elektriker,Journalist,Fotograf,Anwalt,Richter,Chirurg,Apotheker,Psychologe,Optiker,Florist,Lokführer,Flugbegleiter,Bademeister,Rettungssanitäter,Maurer,Dachdecker,Informatiker,Goldschmied,Moderator,Regisseur",
+    "Freizeit": "Karaoke,Picknick,Skifahren,Bowling,Surfen,Schwingen,Escape Room,Zelten,Achterbahn,Minigolf,Schnitzeljagd,Geocaching,Modellbau,Origami,Stricken,Jonglieren,Angeln,Tauchen,Schnorcheln,Grillieren,Schlitteln,Snowboarden,Bouldern,Töpfern,Kreuzworträtsel,Sudoku,Schach,Billard,Dart,Jassen,Poker",
+    "Sport": "Handball,Volleyball,Unihockey,Eishockey,Baseball,Rugby,Golf,Badminton,Tischtennis,Squash,Fechten,Ringen,Judo,Karate,Bogenschiessen,Rudern,Segeln,Marathon,Triathlon,Hochsprung,Weitsprung,Speerwurf,Staffel,Laufband,Hantel,Liegestütze,Penalty,Abseits,Eckball,Schiedsrichterpfiff",
+    "Natur": "Gletscher,Vulkan,Wasserfall,Schlucht,Wüste,Oase,Dschungel,Regenwald,Savanne,Küste,Riff,Gezeiten,Sturm,Hagel,Frost,Tau,Schneeflocke,Eiszapfen,Wirbelsturm,Granit,Kristall,Moos,Farn,Kaktus,Palme,Eiche,Ahorn,Sonnenblume,Lava,Erdrutsch",
+    "Technik": "Bluetooth,WLAN,Ladekabel,Powerbank,Touchscreen,Passwort,Suchmaschine,Smartphone,Drohne,Satellit,Beamer,Spielkonsole,Tastatur,Festplatte,Router,Webcam,Laser,Scanner,QR-Code,E-Mail,App,Chatbot,Videokonferenz,Navigationsgerät,Smartwatch,Solaranlage,Windrad,Elektromotor,Funkgerät,Alarmanlage",
+    "Musik": "Schlagzeug,Saxofon,Klarinette,Harfe,Akkordeon,Mundharmonika,Banjo,Ukulele,Orchester,Festival,DJ,Rap,Jazz,Rockmusik,Techno,Opernsänger,Notenblatt,Refrain,Bass,Solo,Duett,Rhythmus,Soundtrack,Schallplatte,Plattenspieler,Verstärker,Stimmgabel,Konzertticket,Ohrwurm,Playlist",
+    "Filme": "Avatar,Matrix,Gladiator,Rocky,Jumanji,Ratatouille,Cars,Frozen,Inception,Interstellar,Jurassic Park,Harry Potter,Star Wars,Der König der Löwen,Findet Nemo,Toy Story,Kung Fu Panda,Ice Age,Der Hobbit,James Bond,Fluch der Karibik,Kevin allein zu Haus,Ghostbusters,Zurück in die Zukunft,Mulan",
+    "Länder": "Schweden,Norwegen,Finnland,Dänemark,Island,Portugal,Belgien,Niederlande,Polen,Griechenland,Kroatien,Türkei,Irland,Mexiko,Argentinien,Chile,Peru,Südafrika,Kenia,Marokko,Thailand,Vietnam,Südkorea,Neuseeland,Kuba,Jamaika,Ungarn,Tschechien,Rumänien,Indonesien",
+    "Marken": "Samsung,Microsoft,Amazon,Spotify,Tesla,Ferrari,Porsche,Audi,BMW,Mercedes-Benz,Volkswagen,Rolex,Swatch,Lindt,Toblerone,Nestlé,Rivella,Red Bull,Coca-Cola,Pepsi,Starbucks,Burger King,Puma,Gucci,Chanel,Zalando,TikTok,Instagram,WhatsApp,Snapchat",
+    "Schweiz": "Rütli,Wilhelm Tell,Bundeshaus,Bundesrat,Nationalfeiertag,Vierwaldstättersee,Jungfraujoch,Rheinfall,Gotthard,Zermatt,Interlaken,Lausanne,Lugano,Graubünden,Tessin,Wallis,Emmental,Appenzell,SBB,Rega,Sackgeld,Fasnacht,Schwyzerörgeli,Jodeln,Cervelat,Älplermagronen,Zopf,Kirsch,Röstigraben",
+    "Verkehr": "Helikopter,Heissluftballon,Seilbahn,Fähre,Segelboot,U-Boot,Kreuzfahrtschiff,Wohnmobil,Lieferwagen,Gabelstapler,Schneepflug,Oldtimer,E-Scooter,Skateboard,Tandem,Einrad,Abschleppwagen,Baustelle,Kreisel,Zebrastreifen,Stau,Raststätte,Fahrausweis,Parkuhr,Rückspiegel,Hupe,Kofferraum,Fahrplan,Perron,Billett",
+    "Alltag": "Umzug,Hochzeit,Verlobung,Vorstellungsgespräch,Geburtstagstorte,Sonnenbrand,Heimweh,Schluckauf,Schnupfen,Muskelkater,Zahnschmerzen,Nickerchen,Albtraum,Schlafwandeln,Warteschlange,Trinkgeld,Rabatt,Gutschein,Quittung,Portemonnaie,Reisepass,Koffer,Sonnencreme,Regenschauer,Wochenmarkt,Feierabend,Mittagspause,Zahnpasta,Wäschekorb,Paket",
+    "Kleidung": "Smoking,Anzug,Abendkleid,Kostüm,Uniform,Badeanzug,Bademantel,Flipflops,Hosenträger,Einstecktuch,Accessoire,Ohrring,Halskette,Armband,Ring,Taschenuhr,Lippenstift,Nagellack,Parfüm,Wimperntusche,Haarspange,Stirnband,Skibrille,Schürze,Bauhelm"
+  },
+  "Schwer": {
+    "Abstraktes": "Nostalgie,Gerechtigkeit,Bürokratie,Ironie,Schadenfreude,Kompromiss,Paradox,Fernweh,Lampenfieber,Aberglaube,Déjà-vu,Ehrgeiz,Eifersucht,Selbstvertrauen,Neugier,Geduld,Toleranz,Solidarität,Freiheit,Verantwortung,Schicksal,Zufall,Intuition,Kreativität,Vertrauen,Respekt,Loyalität,Vorurteil,Gewissen",
+    "Wissenschaft": "Schwerkraft,Echo,Fata Morgana,Algorithmus,Inflation,Photosynthese,Evolution,Schwarzes Loch,Placebo,Magnetismus,Relativitätstheorie,Quantenphysik,Kernfusion,Radioaktivität,Lichtgeschwindigkeit,Trägheit,Reibung,Fliehkraft,Auftrieb,Vakuum,Schallmauer,Ultraschall,Infrarot,Spektrum,Brechung,Reflexion,Osmose,DNA,Mutation",
+    "Gegenstände": "Sanduhr,Periskop,Metronom,Stethoskop,Kaleidoskop,Abakus,Sextant,Monokel,Bumerang,Lügendetektor,Barometer,Rechenschieber,Reagenzglas,Zentrifuge,Petrischale,Geigerzähler,Pendel,Wasserwaage,Drehmomentschlüssel,Schraubstock,Amboss,Blasebalg,Spinnrad,Webstuhl,Schreibmaschine,Siegelring,Schablone,Zirkel,Winkelmesser",
+    "Orte": "Leuchtturm,Observatorium,Tresorraum,Gewächshaus,Kloster,Ölplattform,Bunker,Labyrinth,Gletscherspalte,Katakomben,Mausoleum,Akropolis,Amphitheater,Kolosseum,Bibliotheksarchiv,Botschaft,Konsulat,Quarantänestation,Intensivstation,Operationssaal,Raumstation,Kontrollturm,Schleuse,Trockendock,Werft,Raffinerie,Staudamm,Steinbruch,Salzmine",
+    "Ereignisse": "Sonnenfinsternis,Lawine,Polarlicht,Mondlandung,Volksabstimmung,Stromausfall,Sternschnuppe,Tsunami,Erdbeben,Vulkanausbruch,Sturmflut,Dürre,Waldbrand,Überschwemmung,Meteoritenschauer,Wintersonnenwende,Tagundnachtgleiche,Zeitumstellung,Schaltjahr,Revolution,Waffenstillstand,Staatsstreich,Generalstreik,Börsencrash,Finanzkrise,Weltmeisterschaft,Olympiade,Krönung,Amtseinführung,Preisverleihung",
+    "Technik": "Künstliche Intelligenz,Virtuelle Realität,Gesichtserkennung,Autopilot,Hologramm,Sprachassistent,Datenbank,Cloud-Speicher,Betriebssystem,Firewall,Quellcode,Open Source,Softwareupdate,Bildschirmauflösung,Glasfaserkabel,Halbleiter,Mikrochip,Leiterplatte,Transistor,Elektromagnet,Induktionsherd,Wärmepumpe,Brennstoffzelle,Katalysator,Turbolader,Getriebe,Servolenkung,Tempomat,Echolot,Radar",
+    "Natur": "Permafrost,Erosion,Sediment,Kontinentaldrift,Plattentektonik,Magma,Geysir,Thermalquelle,Korallenbleiche,Meeresströmung,Golfstrom,Ebbe,Flut,Luftdruck,Luftfeuchtigkeit,Kondensation,Verdunstung,Raureif,Wetterleuchten,Kugelblitz,Monsun,Passatwind,Föhn,Bise,Wüstenrose,Flechte,Bestäubung,Winterschlaf,Metamorphose",
+    "Sport": "Biathlon,Zehnkampf,Siebenkampf,Skeleton,Bobfahren,Curling,Skispringen,Telemark,Slalom,Freistilschwimmen,Synchronschwimmen,Wasserball,Kitesurfen,Gleitschirmfliegen,Fallschirmspringen,Stabhochsprung,Hammerwurf,Diskuswurf,Hindernislauf,Dressurreiten,Voltigieren,Schachmatt,Rochade,Doppelfehler,Matchball,Nachspielzeit,Videobeweis,Doping,Fairplay,Qualifikation",
+    "Musik": "Synkope,Crescendo,Ouvertüre,Sinfonie,Sonate,Fuge,Tonleiter,Halbton,Oktave,Akkord,Harmonie,Dissonanz,Improvisation,Komposition,Choreografie,Taktstock,Notenschlüssel,Resonanz,Akustik,Vibrato,Falsett,Sopran,Bariton,Kontrabass,Oboe,Fagott,Cembalo,Synthesizer,A cappella,Zugabe",
+    "Filme": "Der Pate,Pulp Fiction,Forrest Gump,The Truman Show,Fight Club,Der Club der toten Dichter,Das Schweigen der Lämmer,Casablanca,Psycho,Die Verurteilten,Blade Runner,Dune,Parasite,Oppenheimer,Schindlers Liste,Die fabelhafte Welt der Amélie,La La Land,Die Reise ins Labyrinth,Der Teufel trägt Prada,The Dark Knight,The Green Mile,Das Boot,Der Marsianer,Der Herr der Ringe,Die Tribute von Panem",
+    "Länder": "Liechtenstein,Luxemburg,Andorra,San Marino,Monaco,Malta,Zypern,Estland,Lettland,Litauen,Slowenien,Slowakei,Montenegro,Albanien,Georgien,Armenien,Aserbaidschan,Kasachstan,Mongolei,Nepal,Bhutan,Sri Lanka,Kambodscha,Laos,Namibia,Botswana,Mauritius,Uruguay,Paraguay,Costa Rica",
+    "Schweiz": "Konkordanz,Föderalismus,Ständemehr,Volksinitiative,Referendum,Landsgemeinde,Zauberformel,Vernehmlassung,Neutralität,Kantonswappen,Gemeindeversammlung,Bundesplatz,Helvetia,Sonderbundskrieg,Gotthardbasistunnel,Lötschberg,Berninaexpress,Glacier Express,Schöllenenschlucht,Teufelsbrücke,Aletschgletscher,Jungfraubahn,Sechseläuten,Böögg,Unspunnenstein,Hornussen,Trychler,Schabziger,Bündnerfleisch,Basler Läckerli",
+    "Wirtschaft": "Deflation,Konjunktur,Rezession,Aktienkurs,Dividende,Zinseszins,Hypothek,Kreditwürdigkeit,Wechselkurs,Leitzins,Angebot,Nachfrage,Monopol,Wettbewerb,Kaufkraft,Mehrwertsteuer,Subvention,Zoll,Export,Import,Bankrott,Insolvenz,Bilanz,Umsatz,Gewinnspanne,Liquidität,Investition,Rendite,Abschreibung,Nachhaltigkeit",
+    "Sprache": "Metapher,Sarkasmus,Satire,Zynismus,Wortspiel,Doppeldeutigkeit,Synonym,Antonym,Palindrom,Anagramm,Alliteration,Redewendung,Sprichwort,Dialekt,Akzent,Fremdwort,Grammatik,Konjunktiv,Superlativ,Ausrufezeichen,Apostroph,Zitat,Pseudonym,Unterschrift,Hieroglyphen,Blindenschrift,Gebärdensprache,Morsezeichen,Zungenbrecher,Kurzgeschichte",
+    "Gesellschaft": "Demokratie,Diktatur,Monarchie,Verfassung,Gewaltenteilung,Opposition,Koalition,Parlament,Diplomatie,Menschenrechte,Meinungsfreiheit,Pressefreiheit,Zensur,Propaganda,Datenschutz,Globalisierung,Integration,Migration,Generationenkonflikt,Gleichberechtigung,Diskriminierung,Korruption,Bestechung,Boykott,Ehrenamt,Anonymität,Privatsphäre,Urheberrecht,Hausordnung,Schweigepflicht",
+    "Psychologie": "Unterbewusstsein,Wahrnehmung,Erinnerung,Verdrängung,Verlegenheit,Reue,Sehnsucht,Melancholie,Euphorie,Selbstzweifel,Empathie,Selbstironie,Motivation,Gruppenzwang,Prüfungsangst,Höhenangst,Platzangst,Komfortzone,Bauchgefühl,Illusion,Hypnose,Halluzination,Tagtraum,Konzentration,Schock,Verwirrung,Identität,Optimismus,Pessimismus,Entscheidungsfreiheit",
+    "Berufe": "Restaurator,Archäologe,Paläontologe,Geologe,Meteorologe,Astrophysiker,Meeresbiologe,Kartograf,Statistiker,Notar,Staatsanwalt,Diplomat,Lobbyist,Botschafter,Lektor,Dramaturg,Choreograf,Stuntman,Synchronsprecher,Maskenbildner,Sommelier,Uhrmacher,Präparator,Schädlingsbekämpfer,Bestatter,Kardiologe,Anästhesist,Radiologe,Orthopäde,Logopäde"
+  }
+};
 const $=id=>document.getElementById(id);
 const descriptions={
 Leicht:'Alltagswörter, die jedes Kind kennt.',
